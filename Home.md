@@ -5,3 +5,5 @@ Kütüphane Uygulaması, Spring boot framework'u ortamında geliştirilmiş GPL-
 Uygulamanın çalıştırılabilmesi için Java 8 ve Maven'ın kurulu olması gerekmektedir.
 ### Ubuntu için kurulum
 `$ sudo apt-get install maven`
+### Windows için kurulum
+[Maven]-
