@@ -55,33 +55,6 @@ Uygulamamıza
 komutu ile projemizi çalıştırabiliriz.
 
 ***
-Projede 2 tip rol vardır. Admin ve normal kullanıcılar yetki alanları farklı olduklarından doğru çalışması için  rollerin ve admin kullanıcısının veritabanında kayıtlı olması gerekir.
-Bunun için aşağıdaki sorguları çalıştırmamız gerekir.
-> INSERT INTO public."role"
-(id, "role", role_name)
-VALUES(1, 'ROLE_ADMIN', 'Admin');
-
-> INSERT INTO public."role"
-(id, "role", role_name)
-VALUES(2, 'ROLE_USER', 'User');
-
-Yekilendirmede kullanılan rolleri ekledikten sonra bir tane admin kullanıcısı ekleyelim
-> INSERT INTO public.users
-(id, created_date, email, firstname, lastname, password, updated_date, username)
-VALUES(1, '2018-06-30 00:34:40.087', 'your@email.com', 'admin', 'admin', '$2a$10$7u1LgP6I3uoiReCAdU6Ki.cWFKt3D9pUteS5s4M3KQsvbA7aXj9IK', '2018-07-01 23:39:46.901', 'admin');
-
-Kullanıcı ile rolü ilişkilendirmek için ise 
-
-> INSERT INTO public.user_role
-(role_id, user_id)
-VALUES(1, 1);
-
-sorgusunu çalıştırarak admin kullanıcısının rolünü tanımamış olduk.
-
-Parola alanı BCrypt algoritması ile Hash değerini tuttuğu için buraya parolanın hash değerini girdik. Aslında parolamızı 1 olarak ayarladık. 
-Bu işlemden sonra proje çalışmaya hazırdır. 👍 
-kullanıcı maili ve parolası ile giriş yapılabilir.
-
 Projemiz varsayılan olarak 8080 portuyla çalışamaya başlayacaktır. Bu port kullanılmıyor ise sıkıntı olmayacaktır.
 src/main/resources dizini altında application.properties dosyasında server.port=<port_num> değerini atayabilirsiniz.
 Tarayıcımızdan **localhost:<port_num>/library** şeklinde uygulamayı kullanmaya başlayabilirsiniz.
