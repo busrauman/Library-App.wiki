@@ -33,9 +33,18 @@ komutu ile postgrsql'in komut satırına geçiş yapalım. Burda postgre kullan�
 
 `\password `
 
-komutu ile parola değişikliğimizi yapalım. ` \q  ` komutu ile de çıkış yapalım.
+komutu ile parola değişikliğimizi yapalım.
+
+` \q  ` komutu ile de çıkış yapalım.
+
+```
+src/main/resources/application.properties dosyasında veritabanı ayarlarımızı güncelleyelim.
+spring.datasource.username=postgres
+spring.datasource.password=your_password
+```
 
 > Eğer başka bir veritabanı kullanmak isterseniz kaynak kod içersinde anadizinde bulunan **pom.xml**  dosyasına kullanmak istediğiniz veritabanı driver bağımlılığını ekleyip ardından **src/main/resources** dizininde bulunan **application.properties** dosyasında **spring.datasource.url** değişkenini kullandığınız driver ile güncelleyip parola ve kullanıcı adını, farklı ise, değiştirip kullanabilirsiniz.
+
 # Projenin Çalıştırılması
 İki şekilde projemizi çalışır hale getirebilir. 
 1. Uygulamamızı .jar dosyası üzerinden 
