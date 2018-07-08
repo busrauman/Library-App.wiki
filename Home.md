@@ -54,7 +54,7 @@ Uygulamamıza
 
 komutu ile projeyi çalıştırabiliriz.
 Tarayıcımızdan **localhost:8080/library** şeklinde uygulamayı kullanmaya başlayabilirsiniz.
-Kullanıcı Mail adresi = admin@email.com
+> Kullanıcı Mail adresi = admin@email.com
 Kullanıcı Parolası = 1
 
 ***
