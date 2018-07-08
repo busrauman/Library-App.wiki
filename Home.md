@@ -52,12 +52,13 @@ Uygulamamıza
 
 `mvn spring-boot:run` 
 
-komutu ile projemizi çalıştırabiliriz.
+komutu ile projeyi çalıştırabiliriz.
+Tarayıcımızdan **localhost:8080/library** şeklinde uygulamayı kullanmaya başlayabilirsiniz.
 
 ***
 Projemiz varsayılan olarak 8080 portuyla çalışamaya başlayacaktır. Bu port kullanılmıyor ise sıkıntı olmayacaktır.
 src/main/resources dizini altında application.properties dosyasında server.port=<port_num> değerini atayabilirsiniz.
-Tarayıcımızdan **localhost:<port_num>/library** şeklinde uygulamayı kullanmaya başlayabilirsiniz.
+
 
 
 
