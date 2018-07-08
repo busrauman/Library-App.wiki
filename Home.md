@@ -37,6 +37,49 @@ komutu ile parola değişikliğimizi yapalım. ` \q  ` komutu ile de çıkış y
 
 > Eğer başka bir veritabanı kullanmak isterseniz kaynak kod içersinde anadizinde bulunan **pom.xml**  dosyasına kullanmak istediğiniz veritabanı driver bağımlılığını ekleyip ardından **src/main/resources** dizininde bulunan **application.properties** dosyasında **spring.datasource.url** değişkenini kullandığınız driver ile güncelleyip parola ve kullanıcı adını, farklı ise, değiştirip kullanabilirsiniz.
 # Projenin Çalıştırılması
+İki şekilde projemizi çalışır hale getirebilir. 
+1. Uygulamamızı .jar dosyası üzerinden 
+2. Maven ile spring boot uygulamasını çalıştırarak 
+İlk olarak uygulamamızdan jar dosyasını elde edebilmek için terminalden proje dizinimize gidelim.
+
+`mvn install`
+
+komutu ile projede kullanılan bağımlılıklar yerel depomuza yükler. ./target dizini altında jar dosyasını oluşturur. Oluşan jar dosyası ile aşağıdaki komutla projemizi çalışır hale getirebiliriz.
+
+`java -jar ./target/<your_jar_file>` (hala proje dizindeyiz.)
+Uygulamamıza 
+2. yöntem de ise yine projemizin ana dizininde 
+
+`mvn spring-boot:run` 
+
+komutu ile projemizi çalıştırabiliriz.
+
+***
+Projede 2 tip rol ile vardır. Admin ve normal kullanıcılar yetki alanları farklı olduklarından doğru çalışması için  rollerin ve admin kullanıcısının veritabanında kayıtlı olması gerekir.
+Bunun için aşağıdaki sorguları çalıştırmamız gerekir.
+> INSERT INTO public."role"
+(id, "role", role_name)
+VALUES(1, 'ROLE_ADMIN', 'Admin');
+
+> INSERT INTO public."role"
+(id, "role", role_name)
+VALUES(2, 'ROLE_USER', 'User');
+
+Yekilendirmede kullanılan rolleri ekledikten sonra bir tane admin kullanıcısı ekleyelim
+> INSERT INTO public.users
+(id, created_date, email, firstname, lastname, password, updated_date, username)
+VALUES(1, '2018-06-30 00:34:40.087', 'your@email.com', 'admin', 'admin', '$2a$10$7u1LgP6I3uoiReCAdU6Ki.cWFKt3D9pUteS5s4M3KQsvbA7aXj9IK', '2018-07-01 23:39:46.901', 'admin');
+
+
+Parola alanı BCrypt algoritması ile Hash değerini tuttuğu için buraya parolanın hash değerini girdik. Aslında parolamızı 1 olarak ayarladık. 
+Bu işlemden sonra proje çalışmaya hazırdır. 👍 
+kullanıcı maili ve parolası ile giriş yapılabilir.
+
+Projemiz varsayılan olarak 8080 portuyla çalışamaya başlayacaktır. Bu port kullanılmıyor ise sıkıntı olmayacaktır.
+src/main/resources dizini altında application.properties dosyasında server.port=<port> değerini atayabilirsiniz.
+Tarayıcımızdan **localhost:<port_num>/library** şeklinde uygulamayı kullanmaya başlayabilirsiniz.
+
+
 
 
 
