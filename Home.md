@@ -54,6 +54,8 @@ Uygulamamıza
 
 komutu ile projeyi çalıştırabiliriz.
 Tarayıcımızdan **localhost:8080/library** şeklinde uygulamayı kullanmaya başlayabilirsiniz.
+Kullanıcı Mail adresi = admin@email.com
+Kullanıcı Parolası = 1
 
 ***
 Projemiz varsayılan olarak 8080 portuyla çalışamaya başlayacaktır. Bu port kullanılmıyor ise sıkıntı olmayacaktır.
