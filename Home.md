@@ -47,7 +47,7 @@ komutu ile parola değişikliğimizi yapalım. ` \q  ` komutu ile de çıkış y
 komutu ile projede kullanılan bağımlılıklar yerel depomuza yükler. ./target dizini altında jar dosyasını oluşturur. Oluşan jar dosyası ile aşağıdaki komutla projemizi çalışır hale getirebiliriz.
 
 `java -jar ./target/<your_jar_file>` (hala proje dizindeyiz.)
-Uygulamamıza 
+
 2. yöntem de ise yine projemizin ana dizininde 
 
 `mvn spring-boot:run` 
